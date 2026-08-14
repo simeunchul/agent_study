@@ -10,7 +10,7 @@ import operator
 import builtins
 from typing import Annotated, Sequence, TypedDict, Optional
 
-from langchain_openai.chat_models import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.messages.tool import ToolMessage
 from langchain_core.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
@@ -24,9 +24,9 @@ from src.common.observability.loki_logger import log_to_loki
 import dotenv
 dotenv.load_dotenv()
 
-openai_api_key = os.getenv("OPENAI_API_KEY")
+openai_api_key = os.getenv("GOOGLE_API_KEY")
 if not openai_api_key:
-    raise ValueError("OPENAI_API_KEY is not set")
+    raise ValueError("GOOGLE_API_KEY is not set")
 
 TRACELOOP_API_KEY = os.getenv("TRACELOOP_API_KEY")
 if not TRACELOOP_API_KEY:
@@ -73,7 +73,7 @@ if os.getenv("TRACELOOP_API_KEY"):
 else:
     print("[INFO] Traceloop API key not found. Skipping telemetry initialization.")
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()],  
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()],  
     verbose=True).bind_tools(TOOLS)
 
 class AgentState(TypedDict):

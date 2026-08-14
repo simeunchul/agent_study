@@ -155,7 +155,7 @@ SUPPLIER_TOOLS = [evaluate_suppliers, handle_compliance, send_logistics_response
 # 모든 도구 리스트
 ALL_TOOLS = INVENTORY_TOOLS + TRANSPORTATION_TOOLS + SUPPLIER_TOOLS
 
-llm = init_chat_model(model="gpt-5-mini", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
 
 # AgentState 정의 - candidates와 iteration 필드 추가
 class AgentState(TypedDict):

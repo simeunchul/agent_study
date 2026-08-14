@@ -75,10 +75,10 @@ class AgentHandler(BaseHTTPRequestHandler):
                         text += part['text']
                 
                 # OpenAI API를 사용한 실제 LLM 요약
-                client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+                client = OpenAI(api_key=os.getenv("GOOGLE_API_KEY"), base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
                 try:
                     llm_response = client.chat.completions.create(
-                        model="gpt-4o-mini",
+                        model="gemini-2.5-flash",
                         messages=[
                             {"role": "system", "content": "당신은 간결한 요약을 제공하는 유용한 어시스턴트입니다."},
                             {"role": "user", "content": f"다음 텍스트를 요약하세요:\n{text}"}

@@ -20,7 +20,7 @@ def forward(taskInfo):
         output_fields=['answer'],
         agent_name='패턴분석자',
         role='ARC 퍼즐을 푸는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.3
     )
     
@@ -50,7 +50,7 @@ def forward(taskInfo):
         output_fields=['pattern_analysis'],
         agent_name='패턴분석자',
         role='시각적 패턴을 분석하는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.5
     )
     
@@ -64,7 +64,7 @@ def forward(taskInfo):
         output_fields=['code'],
         agent_name='코더',
         role='Python 변환 함수를 작성하는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.3
     )
     

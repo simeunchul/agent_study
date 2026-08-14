@@ -11,7 +11,7 @@ except ImportError:
     pass
 
 # LLM 초기화
-llm = init_chat_model(model="gpt-5-mini")
+llm = init_chat_model(model="google_genai:gemini-2.5-flash")
 
 # State 정의
 class AgentState(TypedDict):

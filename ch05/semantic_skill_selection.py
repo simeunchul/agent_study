@@ -2,7 +2,7 @@ import os
 import requests
 import logging
 from langchain_core.tools import tool
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
 from langchain_community.vectorstores import FAISS
 import faiss
@@ -15,9 +15,9 @@ try:
 except ImportError:
     pass
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -41,9 +41,9 @@ def query_wolfram_alpha(expression: str) -> str:
         raise ValueError(f"Wolfram Alpha 질의에 실패했습니다: {e}")
 
 
-# OpenAI 임베딩 및 LLM 초기화
-embeddings = OpenAIEmbeddings(openai_api_key=os.getenv("OPENAI_API_KEY"))
-llm = ChatOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+# 제미나이 임베딩 및 LLM 초기화
+embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2", google_api_key=os.getenv("GOOGLE_API_KEY"))
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", api_key=os.getenv("GOOGLE_API_KEY"))
 
 # 도구 설명
 tool_descriptions = {

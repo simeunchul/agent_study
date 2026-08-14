@@ -152,7 +152,7 @@ def handle_compliance(compliance_type: Optional[str] = None, **kwargs) -> str:
 
 SUPPLIER_TOOLS = [evaluate_suppliers, handle_compliance, send_logistics_response]
 
-llm = init_chat_model(model="gpt-5-mini", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
 
 # 전문화된 LLM에 도구 바인딩
 inventory_llm = llm.bind_tools(INVENTORY_TOOLS)

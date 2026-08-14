@@ -20,7 +20,7 @@ def forward(taskInfo):
         output_fields=['answer'],
         agent_name='답변자',
         role='MMLU 문제를 푸는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.3
     )
     
@@ -47,7 +47,7 @@ def forward(taskInfo):
         output_fields=['reasoning'],
         agent_name='추론자',
         role='논리적으로 사고하는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.5
     )
     
@@ -61,7 +61,7 @@ def forward(taskInfo):
         output_fields=['answer'],
         agent_name='답변자',
         role='추론을 바탕으로 최종 답변을 선택하는 전문가',
-        model='gpt-4o-mini',
+        model='gemini-2.5-flash',
         temperature=0.2
     )
     

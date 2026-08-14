@@ -1,5 +1,5 @@
 import dspy
-dspy.configure(lm=dspy.LM("gpt-5-mini"))
+dspy.configure(lm=dspy.LM("gemini/gemini-2.5-flash"))
 
 def lookup_threat_intel(indicator: str) -> str:
     """모의: 인디케이터에 대한 위협 인텔리전스를 조회합니다."""

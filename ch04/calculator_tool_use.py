@@ -10,9 +10,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -35,7 +35,7 @@ def add(x: float, y: float) -> float:
 tools = [multiply, exponentiate, add]
 
 # LLM 초기화 및 도구 바인딩
-llm = init_chat_model(model="gpt-5-mini", temperature=0)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0)
 llm_with_tools = llm.bind_tools(tools)
 
 query = "393 * 12.25는 얼마인가요? 그리고 11 + 49는요?"

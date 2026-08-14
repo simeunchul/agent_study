@@ -35,9 +35,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -187,7 +187,7 @@ def handle_compliance(compliance_type: Optional[str] = None, **kwargs) -> str:
 SUPPLIER_TOOLS = [evaluate_suppliers, handle_compliance, send_logistics_response]
 
 
-llm = init_chat_model(model="gpt-5-mini", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0.0, callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
 
 # 전문화된 LLM에 도구 바인딩
 inventory_llm = llm.bind_tools(INVENTORY_TOOLS)
@@ -340,7 +340,7 @@ async def main():
                 "langchain", 
                 "langchain_core", 
                 "langchain_community", 
-                "langchain_openai",
+                "langchain_google_genai",
                 "pydantic", 
                 "requests", 
                 "urllib3", 

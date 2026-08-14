@@ -1,5 +1,5 @@
 import dspy
-dspy.configure(lm=dspy.LM("gpt-5-mini"))
+dspy.configure(lm=dspy.LM("gemini/gemini-2.5-flash"))
 
 # 위협 분류 작업을 위한 DSPy 시그니처 정의
 class ThreatClassifier(dspy.Signature):

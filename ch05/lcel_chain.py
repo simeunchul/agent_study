@@ -12,7 +12,7 @@ except ImportError:
 
 # 함숫값 또는 모델 호출을 Runnable로 감쌉니다
 # RunnableLambda는 callable을 직접 인자로 받습니다.
-llm_model = init_chat_model(model="gpt-5-mini", temperature=0)
+llm_model = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0)
 llm = RunnableLambda(llm_model.invoke)
 
 prompt = RunnableLambda(lambda text: 

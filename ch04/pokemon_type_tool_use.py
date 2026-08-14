@@ -11,9 +11,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -34,7 +34,7 @@ def get_pokemon_type(pokemon: str) -> str:
 
 
 # LLM 초기화 및 도구 바인딩
-llm = init_chat_model(model="gpt-5-mini", temperature=0)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0)
 llm_with_tools = llm.bind_tools([get_pokemon_type])
 
 messages = [HumanMessage("피카츄의 타입은 무엇인가요?")]

@@ -22,7 +22,7 @@ try:
 except ImportError:
     pass
 
-client = openai.OpenAI()
+client = openai.OpenAI(api_key=os.getenv("GOOGLE_API_KEY"), base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
 
 # 작업에 맞는 prompt 가져오기
 # 새로운 작업을 위해서는 get_init_archive, get_prompt, get_reflexion_prompt 함수를 포함한 새로운 prompt 모듈을 생성하세요.
@@ -97,7 +97,7 @@ class LLMAgentBase:
     LLM 에이전트의 기본 클래스, 다양한 출력 형식을 위해 설정 가능합니다.
     """
     def __init__(self, output_fields: list, agent_name: str,
-                 role='helpful assistant', model='gpt-5-mini', temperature=0.5) -> None:
+                 role='helpful assistant', model='gemini-2.5-flash', temperature=0.5) -> None:
         self.output_fields = output_fields
         self.agent_name = agent_name
         self.role = role
@@ -498,7 +498,7 @@ if __name__ == "__main__":
     parser.add_argument('--expr_name', type=str, default='adas')
     parser.add_argument('--n_generation', type=int, default=30)
     parser.add_argument('--debug_max', type=int, default=3)
-    parser.add_argument('--model', type=str, default='gpt-5-mini')
+    parser.add_argument('--model', type=str, default='gemini-2.5-flash')
     parser.add_argument('--n_repeat', type=int, default=1)
     parser.add_argument('--multiprocessing', action='store_true')
     parser.add_argument('--max_workers', type=int, default=48)

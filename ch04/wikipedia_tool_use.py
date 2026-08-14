@@ -11,9 +11,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -21,7 +21,7 @@ api_wrapper = WikipediaAPIWrapper(top_k_results=1, doc_content_chars_max=300)
 tool = WikipediaQueryRun(api_wrapper=api_wrapper)
 
 # LLM 초기화 및 도구 바인딩
-llm = init_chat_model(model="gpt-5-mini", temperature=0)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0)
 llm_with_tools = llm.bind_tools([tool])
 
 messages = [HumanMessage("Buzz Aldrin의 주요 업적은 무엇인가요?")]

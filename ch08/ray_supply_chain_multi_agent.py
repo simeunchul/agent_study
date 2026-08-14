@@ -33,9 +33,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -165,7 +165,7 @@ def handle_compliance(compliance_type: Optional[str] = None, **kwargs) -> str:
 SUPPLIER_TOOLS = [evaluate_suppliers, handle_compliance, send_logistics_response]
 
 # 메인 프로세스용 LLM (슈퍼바이저용)
-llm = init_chat_model(model="gpt-5-mini", callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", callbacks=[StreamingStdOutCallbackHandler()], verbose=True)
 
 class AgentState(TypedDict):
     operation: Optional[dict]  # 공급망 운영 정보
@@ -185,7 +185,7 @@ class SpecialistActor:
     def __init__(self, name: str, tools_key: str, system_prompt: str):
         self.name = name
         # 액터 내부에서 LLM 초기화 (직렬화 문제 회피)
-        base_llm = init_chat_model(model="gpt-5-mini", verbose=True)
+        base_llm = init_chat_model(model="google_genai:gemini-2.5-flash", verbose=True)
         tools = TOOLS_MAP[tools_key]
         self.llm = base_llm.bind_tools(tools)
         self.tools = {t.name: t for t in tools}

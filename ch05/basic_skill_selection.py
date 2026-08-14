@@ -13,9 +13,9 @@ try:
 except ImportError:
     pass  
 
-if not os.getenv("OPENAI_API_KEY"):
+if not os.getenv("GOOGLE_API_KEY"):
     raise ValueError(
-        "OPENAI_API_KEY가 설정되지 않았습니다."
+        "GOOGLE_API_KEY가 설정되지 않았습니다."
         "환경변수 또는 .env 파일에서 설정해주세요."
     )
 
@@ -89,7 +89,7 @@ def send_slack_message(channel: str, message: str) -> str:
         raise ValueError(f'''Slack 채널 "{channel}"로 메시지 전송에 실패했습니다: {e}''')
 
 # LLM 초기화
-llm = init_chat_model(model="gpt-4o-mini", temperature=0)
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", temperature=0)
 tools_list = [send_slack_message, query_wolfram_alpha, trigger_zapier_webhook]
 tools_by_name = {t.name: t for t in tools_list}
 llm_with_tools = llm.bind_tools(tools_list)

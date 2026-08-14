@@ -151,7 +151,7 @@ TOOLS = [
 ]
 
 
-llm = init_chat_model(model="gpt-5-mini", callbacks=[StreamingStdOutCallbackHandler()],  
+llm = init_chat_model(model="google_genai:gemini-2.5-flash", callbacks=[StreamingStdOutCallbackHandler()],  
     verbose=True).bind_tools(TOOLS)
 
 class AgentState(TypedDict):
